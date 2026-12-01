@@ -1,0 +1,31 @@
+/* two sheets peek out from under each card, like a stack of prints */
+.album-card {
+  position: relative;
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+  min-height: 9rem;
+  padding: 1rem 1.1rem;
+  background: var(--sheet);
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  box-shadow: 5px 5px 0 -1.5px var(--sheet), 5px 5px 0 0 var(--ink), 10px 10px 0 -1.5px var(--sheet), 10px 10px 0 0 var(--ink);
+}
+
+.album-card .item-id {
+  justify-self: start;
+}
+
+.album-title {
+  font-size: 1.25rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.album-title a {
+  text-decoration: none;
+}
+
+.album-title a:hover {
+  background: var(--marker-soft);
+}

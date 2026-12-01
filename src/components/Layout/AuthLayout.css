@@ -1,0 +1,86 @@
+.auth {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 860px) {
+  .auth {
+    grid-template-columns: 1.1fr 1fr;
+  }
+}
+
+.auth-brand {
+  padding: 3rem 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@media (min-width: 860px) {
+  .auth-brand {
+    padding: 3rem 3rem 3rem 7rem;
+  }
+}
+
+/* the one animated moment: a marker stroke swipes behind the name */
+.brand-mark {
+  font-size: clamp(4rem, 13vw, 8rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.5rem;
+}
+
+.brand-mark span {
+  padding: 0 0.08em;
+  background: linear-gradient(transparent 58%, var(--marker) 58%, var(--marker) 92%, transparent 92%) no-repeat;
+  background-size: 0% 100%;
+  animation: swipe 0.9s 0.2s ease-out forwards;
+}
+
+@keyframes swipe {
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+.brand-notes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.brand-notes li {
+  padding: 0.25rem 0;
+}
+
+.auth-panel {
+  align-self: center;
+  justify-self: center;
+  width: min(30rem, calc(100% - 2rem));
+  margin: 1rem 0 3rem;
+  padding: 2rem;
+  background: var(--sheet);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
+}
+
+@media (min-width: 860px) {
+  .auth-panel {
+    margin: 3rem;
+  }
+}
+
+.auth-panel .form {
+  margin-top: 1.25rem;
+}
+
+.auth-footer {
+  margin: 1.5rem 0 0;
+  font-size: 0.95rem;
+}

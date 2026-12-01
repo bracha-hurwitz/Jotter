@@ -1,0 +1,269 @@
+/* Design tokens, reset, typography, buttons and form fields shared by the whole app. */
+:root {
+  --paper: #f7f3ea;
+  --paper-deep: #ece5d3;
+  --sheet: #fffdf7;
+  --ink: #1f2a44;
+  --ink-soft: #4f5a78;
+  --marker: #f2c94c;
+  --marker-soft: rgba(242, 201, 76, 0.45);
+  --sage: #5b8c6b;
+  --sage-deep: #3f6b4f;
+  --rust: #b5483a;
+  --rule: rgba(74, 116, 180, 0.16);
+  --margin-line: rgba(181, 72, 58, 0.4);
+
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+
+  --radius: 8px;
+  --shadow-hard: 4px 4px 0 rgba(31, 42, 68, 0.14);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ink);
+  background-color: var(--paper);
+  /* ruled notebook lines */
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 31px, var(--rule) 31px, var(--rule) 32px);
+}
+
+/* the red margin line of the notebook (wide screens only) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 auto 0 4.5rem;
+  width: 2px;
+  background: var(--margin-line);
+  pointer-events: none;
+}
+
+#root {
+  position: relative;
+}
+
+@media (max-width: 899px) {
+  body::before {
+    display: none;
+  }
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  line-height: 1.15;
+  margin: 0 0 0.5rem;
+}
+h1 {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+h4 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+p {
+  margin: 0 0 0.75rem;
+}
+
+a {
+  color: var(--ink);
+  text-decoration-color: var(--marker);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 3px;
+}
+a:hover {
+  background: var(--marker-soft);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.muted {
+  color: var(--ink-soft);
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.12s, background 0.12s;
+}
+.btn:hover:not(:disabled) {
+  background: var(--paper-deep);
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 3px 3px 0 var(--marker);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--ink);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--marker);
+}
+.btn-primary:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--marker);
+}
+.btn-ghost {
+  border-color: transparent;
+  padding: 0.35rem 0.6rem;
+}
+.btn-danger {
+  color: var(--rust);
+}
+.btn-danger-solid {
+  background: var(--rust);
+  border-color: var(--rust);
+  color: #fff;
+  padding: 0.35rem 0.75rem;
+}
+.btn-danger-solid:hover:not(:disabled) {
+  background: var(--rust);
+  filter: brightness(0.92);
+}
+
+/* ---------- forms ---------- */
+.form {
+  display: grid;
+  gap: 1rem;
+}
+.field label {
+  display: grid;
+  gap: 0.3rem;
+  font-weight: 600;
+}
+input,
+textarea,
+select {
+  font: inherit;
+  color: var(--ink);
+  background: var(--sheet);
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  padding: 0.55rem 0.7rem;
+  width: 100%;
+  font-weight: 400;
+}
+textarea {
+  resize: vertical;
+}
+/* the active field is highlighted like a marker stroke */
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--marker-soft);
+  background: #fffef6;
+}
+.field-invalid input,
+.field-invalid textarea,
+.input-invalid {
+  border-color: var(--rust);
+}
+.field-error,
+.form-error {
+  color: var(--rust);
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin: 0.3rem 0 0;
+}
+.form-error {
+  margin: 0;
+}
+.field-hint {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  margin: 0.3rem 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- shared helpers ---------- */
+/* Pieces used on many pages: modal, toasts, loading / empty states, toolbars, small helpers. */
+
+.item-id {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  background: var(--paper-deep);
+  border-radius: 4px;
+  padding: 0.05rem 0.4rem;
+  white-space: nowrap;
+}
+
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* ---------- toolbar and search ---------- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1rem;
+  margin: 1.25rem 0;
+}
+
+.no-match {
+  color: var(--ink-soft);
+}
+
+/* ---------- page header used by every section ---------- */
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.page-head h1 {
+  margin: 0;
+}

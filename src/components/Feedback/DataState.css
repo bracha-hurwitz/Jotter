@@ -1,0 +1,41 @@
+/* ---------- loading / empty / error ---------- */
+.state {
+  border: 1.5px dashed var(--ink-soft);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  background: rgba(255, 253, 247, 0.7);
+}
+
+.state h3 {
+  margin-bottom: 0.25rem;
+}
+
+.state p:last-child {
+  margin-bottom: 0;
+}
+
+.state-error {
+  border-color: var(--rust);
+  border-style: solid;
+  color: var(--rust);
+  font-weight: 500;
+}
+
+.skeleton-list {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.skeleton-row {
+  height: 3rem;
+  border-radius: var(--radius);
+  background: linear-gradient(90deg, var(--paper-deep) 25%, #f5efe0 50%, var(--paper-deep) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.3s linear infinite;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}

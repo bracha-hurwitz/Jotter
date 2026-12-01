@@ -1,0 +1,82 @@
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.tab {
+  padding: 0.35rem 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.tab:hover {
+  background: var(--paper-deep);
+}
+
+.tab.is-active {
+  box-shadow: inset 0 -6px 0 var(--marker);
+}
+
+.posts-layout {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .posts-layout {
+    grid-template-columns: minmax(16rem, 22rem) 1fr;
+  }
+  .post-list {
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+  .post-panel {
+    position: sticky;
+    top: 1rem;
+  }
+}
+
+/* index-card list: the chosen post gets a marker highlight */
+.post-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.post-row {
+  width: 100%;
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  background: var(--sheet);
+  border: 1.5px solid var(--ink);
+  border-left-width: 6px;
+  border-radius: 6px;
+  padding: 0.55rem 0.75rem;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.post-row:hover {
+  background: var(--paper-deep);
+}
+
+.post-row.is-selected {
+  background: var(--marker);
+  font-weight: 600;
+}
+
+.post-row.is-selected .item-id {
+  background: var(--sheet);
+}
+
+.post-row-title {
+  overflow-wrap: anywhere;
+}

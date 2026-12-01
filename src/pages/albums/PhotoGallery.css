@@ -1,0 +1,30 @@
+/* ---------- photos ---------- */
+.photo-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 1.25rem;
+}
+
+.load-more {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  margin-top: 2rem;
+}
+
+.lightbox-image {
+  display: block;
+  width: 100%;
+  max-height: 60vh;
+  object-fit: contain;
+  background: var(--paper-deep);
+  border-radius: 4px;
+}
+
+.lightbox-actions {
+  justify-content: center;
+  margin-top: 1rem;
+}

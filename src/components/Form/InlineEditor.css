@@ -1,0 +1,7 @@
+/* ---------- inline editing ---------- */
+.inline-editor {
+  display: grid;
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 0;
+}

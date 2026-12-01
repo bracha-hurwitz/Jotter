@@ -1,0 +1,47 @@
+.toolbar-field {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.toolbar-field select {
+  width: auto;
+  min-width: 8rem;
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.progress-bar {
+  width: 8rem;
+  height: 0.6rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 99px;
+  overflow: hidden;
+  background: var(--sheet);
+}
+
+.progress-bar span {
+  display: block;
+  height: 100%;
+  background: var(--sage);
+  transition: width 0.3s;
+}
+
+/* each todo sits on its own ruled line of the sheet */
+.todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--sheet);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
+}

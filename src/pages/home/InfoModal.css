@@ -1,0 +1,24 @@
+/* ---------- info modal ---------- */
+.details {
+  margin: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.details div {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 0.5rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px dashed var(--ink-soft);
+}
+
+.details dt {
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,24 @@
+.post-detail {
+  background: var(--sheet);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
+  padding: 1.5rem;
+}
+
+.post-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--ink-soft);
+}
+
+.post-meta span:last-child {
+  font-weight: 600;
+}
+
+.post-body {
+  max-width: 62ch;
+  line-height: 1.7;
+  margin-bottom: 1.25rem;
+}

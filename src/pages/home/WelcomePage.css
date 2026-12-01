@@ -1,0 +1,40 @@
+/* ---------- welcome: a table of contents ---------- */
+.welcome h1 {
+  margin-bottom: 0.25rem;
+}
+
+.contents {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0 0;
+  max-width: 40rem;
+}
+
+.contents a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.9rem 0.25rem;
+  text-decoration: none;
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.contents a:hover {
+  background: var(--marker-soft);
+}
+
+.contents-name {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.contents-dots {
+  flex: 1;
+  border-bottom: 2px dotted var(--ink-soft);
+  transform: translateY(-0.3rem);
+}
+
+.contents-hint {
+  color: var(--ink-soft);
+}
